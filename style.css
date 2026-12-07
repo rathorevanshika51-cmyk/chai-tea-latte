@@ -1,0 +1,448 @@
+/* Import Aesthetic Fonts */
+
+
+:root {
+  --bg-cream: #fff8fb;
+  --bg-blush: #ffeef4;
+  --bg-card: #ffffff;
+  --pink-light: #ffd6e5;
+  --pink-medium: #ff9ebb;
+  --pink-hot: #ff6b9d;
+  --berry-dark: #6b2d46;
+  --text-main: #593242;
+  --text-muted: #8c5a6e;
+  --border-pink: #f7c1d5;
+  --shadow-soft: 0 12px 28px rgba(255, 133, 179, 0.18);
+}
+
+::selection {
+  background-color: var(--pink-hot);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pink-medium);
+  border-radius: 20px;
+  border: 2px solid var(--bg-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pink-hot);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  line-height: 1.6;
+  
+  background-image: radial-gradient(#ffd6e5 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+header {
+  background-color: rgba(255, 245, 249, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px dashed var(--border-pink);
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--berry-dark);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo::after {
+  content: "✨";
+  font-size: 1rem;
+  animation: pulseHeart 2s infinite;
+}
+
+nav {
+  display: flex;
+  gap: 13px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--berry-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--pink-medium);
+  border-radius: 50px;
+  background-color: #fff;
+  box-shadow: 0 3px 0 var(--pink-light);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+nav a:hover {
+  background-color: var(--pink-hot);
+  color: #fff;
+  border-color: var(--pink-hot);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(255, 107, 157, 0.35);
+}
+
+.hero {
+  background: linear-gradient(135deg, #ffd6e6 0%, #ffb5d2 50%, #ff9ec4 100%);
+  text-align: center;
+  padding: 105px 20px 115px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "🌸  ✨  🎀";
+  display: block;
+  font-size: 1.3rem;
+  letter-spacing: 12px;
+  margin-bottom: 12px;
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: radial-gradient(circle at 15px 18px, var(--bg-cream) 16px, transparent 17px);
+  background-size: 30px 18px;
+}
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--berry-dark);
+  margin-bottom: 6px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.1rem;
+  letter-spacing: 4px;
+  color: #ffffff;
+  text-shadow: 3px 4px 0px rgba(214, 40, 104, 0.28);
+  margin-bottom: 16px;
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 0 auto 32px;
+  color: var(--berry-dark);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--berry-dark);
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 1px;
+  border: 2.5px solid #fff;
+  box-shadow: 0 6px 0 rgba(107, 45, 70, 0.25);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--pink-hot);
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 10px 20px rgba(255, 107, 157, 0.4);
+}
+
+/* --- SHARED SECTION STYLING --- */
+section {
+  padding: 80px 10%;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.35rem;
+  color: var(--berry-dark);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* Cute Bow & Heart Divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 42px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  width: 55px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--pink-hot) 0 6px, transparent 6px 10px);
+}
+
+.section-divider::after {
+  content: "♡";
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--pink-hot);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* --- ABOUT US (COQUETTE NOTE CARD) --- */
+.about {
+  text-align: center;
+}
+
+.about p {
+  max-width: 730px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  color: var(--text-main);
+  background: #fff;
+  padding: 36px 42px;
+  border-radius: 28px;
+  border: 2px solid var(--border-pink);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+/* Cute Ribbon Badge on Top of About Card */
+.about p::before {
+  content: "🎀 Our Sweet Story 🎀";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--pink-light);
+  color: var(--berry-dark);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 4px 18px;
+  border-radius: 50px;
+  border: 1.5px solid var(--pink-hot);
+}
+
+/* --- MENU GRID (PASTEL GINGHAM PICNIC BACKGROUND) --- */
+.menu {
+  background-color: #fff2f7;
+  background-image:
+    linear-gradient(90deg, rgba(255, 182, 209, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(255, 182, 209, 0.18) 50%, transparent 50%);
+  background-size: 36px 36px;
+  border-top: 2px dashed var(--border-pink);
+  border-bottom: 2px dashed var(--border-pink);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 30px;
+}
+
+.menu-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-pink);
+  border-radius: 28px;
+  padding: 34px 24px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* Cute "Must Try" Sticker on the 1st & 4th Menu Cards */
+.menu-card:nth-child(1)::before,
+.menu-card:nth-child(4)::before {
+  content: "♡ Bestseller";
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  background-color: var(--pink-hot);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 50px;
+  transform: rotate(4deg);
+  box-shadow: 0 4px 10px rgba(255, 107, 157, 0.35);
+}
+
+.menu-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  border-color: var(--pink-hot);
+  box-shadow: 0 18px 32px rgba(255, 107, 157, 0.28);
+}
+
+.menu-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 40%, var(--bg-blush) 100%);
+  border: 2.5px dashed var(--pink-hot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  margin-bottom: 18px;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-icon {
+  animation: floatSlow 1.8s ease-in-out infinite;
+}
+
+.menu-card h3 {
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--berry-dark);
+  margin-bottom: 10px;
+}
+
+.menu-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.price-badge {
+  background-color: var(--berry-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 7px 22px;
+  border-radius: 50px;
+  border: 2px solid var(--pink-light);
+  box-shadow: 0 4px 10px rgba(107, 45, 70, 0.2);
+}
+
+/* --- STUDENT OFFER BANNER (TICKET STYLE) --- */
+.offer-banner {
+  background: linear-gradient(90deg, #ffe0ec, #ffd1e3, #ffe0ec);
+  border-top: 3px dotted var(--pink-hot);
+  border-bottom: 3px dotted var(--pink-hot);
+  text-align: center;
+  padding: 20px;
+  font-weight: 700;
+  color: var(--berry-dark);
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+}
+
+.offer-banner span {
+  background-color: #fff;
+  color: #d62868;
+  padding: 3px 12px;
+  border-radius: 50px;
+  border: 1.5px dashed var(--pink-hot);
+  margin: 0 4px;
+}
+
+/* --- REVIEWS SECTION (LOVE NOTES) --- */
+.reviews-container {
+  max-width: 760px;
+  margin: 0 auto;
+  background-color: #fff;
+  border: 2px solid var(--border-pink);
+  border-radius: 30px;
+  padding: 30px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-item {
+  background-color: var(--bg-blush);
+  padding: 16px 22px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--pink-medium);
+  font-style: italic;
+  color: var(--text-main);
+  transition: transform 0.25s ease;
+}
+
+.review-item:hover {
+  transform: translateX(6px);
+  background-color: #ffe3ee;
+}
+
+.review-item::before {
+  content: "💌 ";
+  font-style: normal;
+}
+
+.review-item strong {
+  font-style: normal;
+  color: #d62868;
+}
+
+/* --- VISIT US / CONTACT --- */
+.contact {
+  background-color: #fff2f7;
+  background-image:
+    linear-gradient(90deg, rgba(255, 182, 209, 0.18) 50%, transparent 50%),
+    linear-gradient(rgba(255, 182, 209, 0.18) 50%, transparent 50%);
+  background-size: 36px 36px;
+  border-top: 2px dashed var(--border-pink);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.contact-card {
+  background-color: #fff;
+  border: 2px solid var(--border-pink);
